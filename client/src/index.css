@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --gold: #D4AF37;
+    --rose-gold: #B76E79;
+    --dark: #0A0A0A;
+    --darker: #050505;
+    --light-glass: rgba(255, 255, 255, 0.05);
+    --border-glass: rgba(255, 255, 255, 0.1);
+  }
+
+  body {
+    @apply bg-dark text-gray-200;
+    font-family: 'Jost', sans-serif;
+    overflow-x: hidden;
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(183, 110, 121, 0.05), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.05), transparent 25%);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cinzel', serif;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Classes */
+  .glass {
+    @apply bg-light-glass backdrop-blur-md border border-border-glass;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  }
+  
+  .glass-card {
+    @apply bg-light-glass backdrop-blur-lg border border-border-glass rounded-2xl;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+
+  /* Typography */
+  .text-glow {
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.3), 0 0 20px rgba(212, 175, 55, 0.1);
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold to-rose-gold;
+  }
+
+  /* Premium Buttons */
+  .btn-primary {
+    @apply relative overflow-hidden bg-gradient-to-r from-gold to-rose-gold text-darker font-medium px-6 py-3 rounded-none uppercase tracking-widest transition-all duration-300;
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 20px rgba(212,175,55,0.4);
+    transform: translateY(-2px);
+  }
+  
+  .btn-outline {
+    @apply relative border border-gold text-gold font-medium px-6 py-3 rounded-none uppercase tracking-widest transition-all duration-300;
+  }
+  .btn-outline:hover {
+    @apply bg-gold text-darker;
+    box-shadow: 0 0 15px rgba(212,175,55,0.3);
+  }
+
+  /* 3D Transform Utilities */
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .translate-z-50 {
+    transform: translateZ(50px);
+  }
+  .translate-z-100 {
+    transform: translateZ(100px);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-darker;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-gold rounded-full bg-opacity-30;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-opacity-70;
+}
+
+/* Base Input styling overrides */
+input, textarea, select {
+  @apply bg-transparent border-b border-gray-600 focus:border-gold focus:outline-none focus:ring-0 transition-colors py-2 w-full text-white;
+}
+
+/* Parallax/Floating animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float-delay {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+.animate-float-delayed {
+  animation: float-delay 7s ease-in-out 1s infinite;
+}
+
+/* Shimmer Effect */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer-text {
+  background: linear-gradient(90deg, #D4AF37 0%, #fff 50%, #D4AF37 100%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* 3D Product Card Tilt specific */
+.tilt-card {
+  transform: perspective(1000px);
+  transform-style: preserve-3d;
+}
+.tilt-card-content {
+  transform: translateZ(60px);
+}
+.tilt-card-bg {
+  transform: translateZ(-20px) scale(0.9);
+  filter: blur(20px);
+  opacity: 0.5;
+}
+
+/* Particle Container */
+#particles-js {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+}
