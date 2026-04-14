@@ -5,7 +5,7 @@ const Button = ({ children, variant = 'primary', className = '', ...props }) => 
     ? 'btn-primary' 
     : variant === 'outline' 
       ? 'btn-outline' 
-      : 'text-gold hover:opacity-80 transition-opacity uppercase tracking-widest text-sm font-medium';
+      : 'text-glacier hover:text-white transition-colors uppercase tracking-widest text-sm font-medium';
 
   return (
     <motion.button

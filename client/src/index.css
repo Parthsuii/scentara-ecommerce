@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,154 +6,121 @@
 
 @layer base {
   :root {
-    --gold: #D4AF37;
-    --rose-gold: #B76E79;
-    --dark: #0A0A0A;
-    --darker: #050505;
-    --light-glass: rgba(255, 255, 255, 0.05);
-    --border-glass: rgba(255, 255, 255, 0.1);
+    --glacier: #8ba3b5;
+    --glacier-dark: #5c7487;
+    --dark: #1e252b;
+    --darker: #161b20;
+    --light-glass: rgba(255, 255, 255, 0.03);
+    --border-glass: rgba(255, 255, 255, 0.08);
   }
 
   body {
-    @apply bg-dark text-gray-200;
-    font-family: 'Jost', sans-serif;
+    @apply bg-darker text-gray-300;
+    font-family: 'Inter', sans-serif;
     overflow-x: hidden;
+    /* Subtle noise texture or radial gradient for that moody blue depth */
     background-image: 
-      radial-gradient(circle at 15% 50%, rgba(183, 110, 121, 0.05), transparent 25%),
-      radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.05), transparent 25%);
+      radial-gradient(circle at 10% 20%, rgba(139, 163, 181, 0.03), transparent 30%),
+      radial-gradient(circle at 90% 80%, rgba(92, 116, 135, 0.05), transparent 30%);
+    background-attachment: fixed;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Cinzel', serif;
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+
+  /* Extreme selection color */
+  ::selection {
+    background: #8ba3b5;
+    color: #161b20;
   }
 }
 
 @layer components {
-  /* Glassmorphism Classes */
-  .glass {
-    @apply bg-light-glass backdrop-blur-md border border-border-glass;
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
-  }
-  
-  .glass-card {
-    @apply bg-light-glass backdrop-blur-lg border border-border-glass rounded-2xl;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-  }
-
-  /* Typography */
-  .text-glow {
-    text-shadow: 0 0 10px rgba(212, 175, 55, 0.3), 0 0 20px rgba(212, 175, 55, 0.1);
-  }
-  
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold to-rose-gold;
-  }
-
-  /* Premium Buttons */
+  /* Minimalist brutalist buttons */
   .btn-primary {
-    @apply relative overflow-hidden bg-gradient-to-r from-gold to-rose-gold text-darker font-medium px-6 py-3 rounded-none uppercase tracking-widest transition-all duration-300;
+    @apply relative overflow-hidden bg-glacier text-darker font-semibold px-8 py-4 uppercase tracking-widest transition-all duration-500 ease-out;
   }
   .btn-primary:hover {
-    box-shadow: 0 0 20px rgba(212,175,55,0.4);
+    @apply bg-white;
+    box-shadow: 0 0 30px rgba(139, 163, 181, 0.2);
     transform: translateY(-2px);
   }
   
   .btn-outline {
-    @apply relative border border-gold text-gold font-medium px-6 py-3 rounded-none uppercase tracking-widest transition-all duration-300;
-  }
-  .btn-outline:hover {
-    @apply bg-gold text-darker;
-    box-shadow: 0 0 15px rgba(212,175,55,0.3);
+    @apply relative border border-border-glass text-gray-300 font-medium px-8 py-4 uppercase tracking-widest transition-all duration-500 ease-out hover:border-glacier hover:text-glacier;
   }
 
-  /* 3D Transform Utilities */
-  .preserve-3d {
-    transform-style: preserve-3d;
+  /* Glassmorphism Classes (Extra subtle for ice effect) */
+  .glass {
+    @apply bg-light-glass backdrop-blur-xl border border-border-glass transition-all duration-700;
   }
-  .perspective-1000 {
-    perspective: 1000px;
-  }
-  .translate-z-50 {
-    transform: translateZ(50px);
-  }
-  .translate-z-100 {
-    transform: translateZ(100px);
+  
+  .glass-card {
+    @apply bg-light-glass backdrop-blur-2xl border border-border-glass;
   }
 }
 
-/* Custom Scrollbar */
+/* Custom Scrollbar - ultra minimal */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 4px;
 }
 ::-webkit-scrollbar-track {
-  @apply bg-darker;
+  @apply bg-transparent;
 }
 ::-webkit-scrollbar-thumb {
-  @apply bg-gold rounded-full bg-opacity-30;
-}
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-opacity-70;
+  @apply bg-glacier-dark rounded-full;
 }
 
-/* Base Input styling overrides */
+/* Base Input */
 input, textarea, select {
-  @apply bg-transparent border-b border-gray-600 focus:border-gold focus:outline-none focus:ring-0 transition-colors py-2 w-full text-white;
+  @apply bg-dark/50 border-b border-border-glass focus:border-glacier focus:bg-dark focus:outline-none focus:ring-0 transition-colors py-3 w-full text-white tracking-wider;
 }
+
+/* CRAZY EFFECTS */
 
 /* Parallax/Floating animations */
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-15px); }
-  100% { transform: translateY(0px); }
+@keyframes intense-breathe {
+  0% { filter: saturate(1) brightness(1); transform: scale(1); }
+  50% { filter: saturate(1.2) brightness(1.1); transform: scale(1.02); }
+  100% { filter: saturate(1) brightness(1); transform: scale(1); }
 }
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-@keyframes float-delay {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
-  100% { transform: translateY(0px); }
-}
-.animate-float-delayed {
-  animation: float-delay 7s ease-in-out 1s infinite;
+.animate-breathe {
+  animation: intense-breathe 8s ease-in-out infinite;
 }
 
-/* Shimmer Effect */
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+/* Shimmer overlay for imagery */
+.image-glaze {
+  position: relative;
 }
-.shimmer-text {
-  background: linear-gradient(90deg, #D4AF37 0%, #fff 50%, #D4AF37 100%);
-  background-size: 200% auto;
-  color: transparent;
-  -webkit-background-clip: text;
+.image-glaze::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0) 100%);
+  transition: transform 0.5s ease-out;
+  transform: translateX(-100%);
+}
+.image-glaze:hover::after {
+  transform: translateX(100%);
+}
+
+/* Brutalist borders */
+.brutalist-border {
+  border: 1px solid var(--border-glass);
+}
+.brutalist-border-bottom {
+  border-bottom: 1px solid var(--border-glass);
+}
+
+/* Hero Title Mask */
+.title-mask {
   background-clip: text;
-  animation: shimmer 3s linear infinite;
-}
-
-/* 3D Product Card Tilt specific */
-.tilt-card {
-  transform: perspective(1000px);
-  transform-style: preserve-3d;
-}
-.tilt-card-content {
-  transform: translateZ(60px);
-}
-.tilt-card-bg {
-  transform: translateZ(-20px) scale(0.9);
-  filter: blur(20px);
-  opacity: 0.5;
-}
-
-/* Particle Container */
-#particles-js {
-  position: fixed;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-  z-index: -1;
-  pointer-events: none;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2000&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
 }

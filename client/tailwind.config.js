@@ -7,19 +7,23 @@ export default {
   theme: {
     extend: {
       colors: {
-        gold: '#D4AF37',
-        'rose-gold': '#B76E79',
-        dark: '#0A0A0A',
-        darker: '#050505',
-        'light-glass': 'rgba(255, 255, 255, 0.05)',
-        'border-glass': 'rgba(255, 255, 255, 0.1)',
+        glacier: '#8ba3b5',
+        'glacier-dark': '#5c7487',
+        dark: '#1e252b',
+        darker: '#161b20',
+        'light-glass': 'rgba(255, 255, 255, 0.03)',
+        'border-glass': 'rgba(255, 255, 255, 0.08)',
       },
       fontFamily: {
-        sans: ['Jost', 'sans-serif'],
-        serif: ['Cinzel', 'serif'],
+        sans: ['Inter', 'sans-serif'],
+        display: ['Oswald', 'sans-serif'],
       },
       animation: {
-        'spin-slow': 'spin 8s linear infinite',
+        'spin-slow': 'spin 12s linear infinite',
+      },
+      letterSpacing: {
+        widest: '.2em',
+        crazy: '.4em',
       }
     },
   },

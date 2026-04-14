@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FiMail, FiArrowRight } from 'react-icons/fi';
+import { Mail, ArrowRight } from 'lucide-react';
 import Button from '../components/common/Button';
 import api from '../services/api';
 import toast from 'react-hot-toast';
@@ -16,28 +16,18 @@ const VerifyEmail = () => {
   const inputRefs = useRef([]);
 
   useEffect(() => {
-    // If no email is provided, redirect to login
-    if (!email) {
-      navigate('/login');
-    }
+    if (!email) navigate('/login');
   }, [email, navigate]);
 
   const handleChange = (index, value) => {
-    // Allow only numbers
     if (isNaN(value)) return;
-
     const newOtp = [...otp];
     newOtp[index] = value.substring(value.length - 1);
     setOtp(newOtp);
-
-    // Auto focus next input
-    if (value && index < 5) {
-      inputRefs.current[index + 1].focus();
-    }
+    if (value && index < 5) inputRefs.current[index + 1].focus();
   };
 
   const handleKeyDown = (index, e) => {
-    // Move to previous input on backspace if current is empty
     if (e.key === 'Backspace' && !otp[index] && index > 0) {
       inputRefs.current[index - 1].focus();
     }
@@ -47,38 +37,24 @@ const VerifyEmail = () => {
     e.preventDefault();
     const pastedData = e.clipboardData.getData('text').slice(0, 6).split('');
     if (pastedData.some(char => isNaN(char))) return;
-    
     const newOtp = [...otp];
-    pastedData.forEach((char, index) => {
-      if (index < 6) newOtp[index] = char;
-    });
+    pastedData.forEach((char, index) => { if (index < 6) newOtp[index] = char; });
     setOtp(newOtp);
-    
-    // Focus next empty input or the last one
     const nextEmptyIndex = newOtp.findIndex(val => val === '');
-    if (nextEmptyIndex !== -1) {
-      inputRefs.current[nextEmptyIndex].focus();
-    } else {
-      inputRefs.current[5].focus();
-    }
+    inputRefs.current[nextEmptyIndex !== -1 ? nextEmptyIndex : 5].focus();
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     const otpValue = otp.join('');
-    
-    if (otpValue.length !== 6) {
-      toast.error('Please enter the fully 6-digit code');
-      return;
-    }
-
+    if (otpValue.length !== 6) return toast.error('Enter the full 6-digit code');
     setIsVerifying(true);
     try {
       const response = await api.post('/auth/verify-otp', { email, otp: otpValue });
-      toast.success(response.data.message || 'Email verified successfully!');
+      toast.success(response.data.message || 'Email verified!');
       navigate('/login');
     } catch (error) {
-      toast.error(error.response?.data?.message || 'Verification failed. Please try again.');
+      toast.error(error.response?.data?.message || 'Verification failed.');
     } finally {
       setIsVerifying(false);
     }
@@ -88,30 +64,30 @@ const VerifyEmail = () => {
 
   return (
     <div className="min-h-screen bg-darker flex items-center justify-center pt-20 px-6">
-      <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-gold/5 blur-[100px] rounded-full pointer-events-none -translate-y-1/2 -translate-x-1/2" />
+      <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-glacier/5 blur-[120px] rounded-full pointer-events-none -translate-y-1/2 -translate-x-1/2" />
       
       <motion.div 
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        className="w-full max-w-md glass p-10 text-center relative z-10"
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        className="w-full max-w-md glass p-12 text-center relative z-10"
       >
         <div className="mb-8 flex justify-center">
-          <div className="w-20 h-20 rounded-full bg-gold/10 flex items-center justify-center text-gold border border-gold/20">
-            <FiMail size={32} />
+          <div className="w-20 h-20 border border-glacier/20 flex items-center justify-center text-glacier">
+            <Mail size={28} />
           </div>
         </div>
 
-        <h1 className="text-3xl font-serif text-white mb-2 tracking-widest">
-          Verify Email
-        </h1>
+        <div className="text-[10px] uppercase tracking-crazy text-glacier mb-4">/// Verification.</div>
+        <h1 className="text-3xl font-display text-white mb-3 tracking-tight uppercase">Verify Email</h1>
         
-        <p className="text-gray-400 text-sm leading-relaxed mb-10">
-          We've sent a 6-digit verification code to<br/>
-          <span className="text-gold font-medium">{email}</span>
+        <p className="text-gray-400 text-xs leading-relaxed mb-10 tracking-wider">
+          We've sent a 6-digit code to<br/>
+          <span className="text-glacier font-medium">{email}</span>
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-8">
-          <div className="flex justify-center gap-2 sm:gap-4">
+          <div className="flex justify-center gap-2 sm:gap-3">
             {otp.map((digit, index) => (
               <input
                 key={index}
@@ -123,7 +99,7 @@ const VerifyEmail = () => {
                 onChange={e => handleChange(index, e.target.value)}
                 onKeyDown={e => handleKeyDown(index, e)}
                 onPaste={handlePaste}
-                className="w-10 h-12 sm:w-12 sm:h-14 bg-darker/50 border border-gray-600 focus:border-gold text-white text-xl text-center rounded focus:outline-none transition-colors"
+                className="w-11 h-14 bg-dark/50 border border-white/10 focus:border-glacier text-white text-xl text-center focus:outline-none transition-all duration-300"
                 autoFocus={index === 0}
               />
             ))}
@@ -132,16 +108,16 @@ const VerifyEmail = () => {
           <Button 
             type="submit" 
             disabled={isVerifying || otp.join('').length !== 6}
-            className="w-full h-14 bg-gradient-to-r from-rose-gold to-gold text-darker uppercase tracking-widest font-medium rounded-none hover:shadow-[0_0_20px_rgba(183,110,121,0.4)] transition-shadow disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="w-full h-14 bg-glacier text-darker uppercase tracking-crazy font-bold hover:bg-white transition-all duration-300 disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             {isVerifying ? 'Verifying...' : 'Verify Account'}
-            {!isVerifying && <FiArrowRight />}
+            {!isVerifying && <ArrowRight size={16} />}
           </Button>
         </form>
 
-        <div className="mt-8 text-sm text-gray-500">
-          Didn't receive the code?{' '}
-          <button className="text-gold hover:text-white transition-colors border-b border-gold/30 pb-0.5">
+        <div className="mt-8 text-[10px] text-gray-500 tracking-crazy uppercase">
+          Didn't receive?{' '}
+          <button className="text-glacier hover:text-white transition-colors border-b border-glacier/30 pb-0.5">
             Resend
           </button>
         </div>

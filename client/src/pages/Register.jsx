@@ -30,34 +30,36 @@ const Register = () => {
     <div className="min-h-screen bg-darker flex flex-row-reverse">
       {/* Visual Side */}
       <div className="hidden lg:flex w-1/2 relative items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-darker/40 z-10" />
+        <div className="absolute inset-0 bg-glacier/5 z-10" />
         <motion.img 
           initial={{ scale: 1.1 }}
           animate={{ scale: 1 }}
-          transition={{ duration: 15, repeat: Infinity, repeatType: "reverse", ease: "linear" }}
+          transition={{ duration: 20, repeat: Infinity, repeatType: "reverse", ease: "linear" }}
           src="https://images.unsplash.com/photo-1595425970227-2c1a8436cd97?q=80&w=1200&auto=format&fit=crop"
-          className="absolute inset-0 w-full h-full object-cover filter brightness-50"
+          className="absolute inset-0 w-full h-full object-cover filter brightness-30 grayscale-[50%]"
         />
         <div className="relative z-20 text-center p-12">
-          <h2 className="text-5xl font-serif text-white mb-6">Begin Your <br/> Journey.</h2>
-          <p className="text-gray-300 max-w-sm mx-auto tracking-widest leading-relaxed uppercase text-sm">
-            Join SCENTARA and unlock the world of luxury fragrances.
+          <h2 className="text-6xl font-display font-bold text-white mb-6 uppercase tracking-tight leading-none">Begin Your<br/> Ascent.</h2>
+          <p className="text-gray-400 max-w-sm mx-auto tracking-crazy leading-relaxed uppercase text-[10px]">
+            Join SCENTARA and unlock the world of glacial fragrances.
           </p>
         </div>
       </div>
 
       {/* Form Side */}
       <div className="w-full lg:w-1/2 flex items-center justify-center p-8 lg:p-24 relative">
-        {/* Glow effect */}
-        <div className="absolute top-1/2 left-0 w-96 h-96 bg-rose-gold/5 blur-[100px] rounded-full pointer-events-none -translate-y-1/2 -translate-x-1/2" />
+        <div className="absolute top-1/2 left-0 w-96 h-96 bg-glacier/5 blur-[120px] rounded-full pointer-events-none -translate-y-1/2 -translate-x-1/2" />
         
         <motion.div 
-          initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}
-          className="w-full max-w-md glass p-10 relative z-10"
+          initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="w-full max-w-md glass p-12 relative z-10"
         >
-          <div className="text-center mb-10">
-            <h1 className="text-3xl font-serif text-white mb-2 tracking-widest">Register</h1>
-            <div className="w-12 h-[1px] bg-rose-gold mx-auto" />
+          <div className="mb-12">
+            <div className="text-[10px] uppercase tracking-crazy text-glacier mb-4 border-l border-glacier pl-4">
+              /// New Identity.
+            </div>
+            <h1 className="text-4xl font-display text-white mb-3 tracking-tight uppercase">Register</h1>
+            <div className="w-12 h-[1px] bg-glacier" />
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-8">
@@ -71,22 +73,22 @@ const Register = () => {
                 <input 
                   type={field.type} required name={field.id}
                   value={formData[field.id]} onChange={handleChange}
-                  className="w-full bg-transparent border-b border-gray-600 focus:border-rose-gold py-3 text-white focus:outline-none transition-colors peer placeholder-transparent"
+                  className="w-full bg-transparent border-b border-white/10 focus:border-glacier py-3 text-white focus:outline-none transition-colors peer placeholder-transparent"
                   placeholder={field.label} id={field.id}
                 />
-                <label htmlFor={field.id} className="absolute left-0 top-3 text-gray-500 text-sm uppercase tracking-widest transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-rose-gold peer-valid:-top-4 peer-valid:text-xs peer-valid:text-rose-gold pointer-events-none">
+                <label htmlFor={field.id} className="absolute left-0 top-3 text-gray-500 text-[10px] uppercase tracking-crazy transition-all peer-focus:-top-4 peer-focus:text-[9px] peer-focus:text-glacier peer-valid:-top-4 peer-valid:text-[9px] peer-valid:text-glacier pointer-events-none">
                   {field.label}
                 </label>
               </div>
             ))}
 
-            <Button type="submit" className="w-full h-14 mt-4 bg-gradient-to-r from-rose-gold to-gold text-darker uppercase tracking-widest font-medium rounded-none hover:shadow-[0_0_20px_rgba(183,110,121,0.4)] transition-shadow">
+            <Button type="submit" className="w-full h-14 mt-4 bg-glacier text-darker uppercase tracking-crazy font-bold hover:bg-white transition-all duration-300">
                Create Account
             </Button>
           </form>
 
-          <div className="mt-10 text-center text-sm text-gray-500 uppercase tracking-widest">
-            Already have an account? <Link to="/login" className="text-rose-gold hover:text-white transition-colors ml-2 border-b border-rose-gold/30 pb-1">Sign In</Link>
+          <div className="mt-12 text-center text-[10px] text-gray-500 uppercase tracking-crazy">
+            Already have an account? <Link to="/login" className="text-glacier hover:text-white transition-colors ml-2 border-b border-glacier/30 pb-1">Sign In</Link>
           </div>
         </motion.div>
       </div>
